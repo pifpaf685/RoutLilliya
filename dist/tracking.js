@@ -129,8 +129,8 @@
     else if (href.startsWith('tel:')) name = 'phone_click';
     else if (anchor.id === 'email-booking' || href.startsWith('mailto:') ||
       href.startsWith('/cdn-cgi/l/email-protection')) name = 'email_click';
-    else if (href === '#termin') name = 'booking_cta_click';
-    else if (href === '#preise') name = 'prices_cta_click';
+    else if (href === '#termin' || href === '/#termin') name = 'booking_cta_click';
+    else if (href === '#preise' || href === '/#preise') name = 'prices_cta_click';
     else {
       try { if (new URL(href, location.href).hostname === 'www.instagram.com') name = 'instagram_click'; } catch {}
     }

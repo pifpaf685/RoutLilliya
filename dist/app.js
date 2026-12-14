@@ -6,6 +6,7 @@ mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMen
 document.addEventListener('keydown',e => { if(e.key==='Escape' && !mobileNav.hidden) { closeMenu(); menuButton.focus(); } });
 window.matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 const treatment = document.querySelector('#treatment');
+if (treatment) {
 const services = [];
 for (const [id,group] of [['pedicure-prices','Pediküre'],['manicure-prices','Maniküre']]) {
  const optgroup = document.createElement('optgroup'); optgroup.label = group;
@@ -51,6 +52,7 @@ for (const [selector,place] of [['.header','header'],['.hero-text','hero'],['#li
 const filmDialog = document.querySelector('#film-dialog'); const video = filmDialog.querySelector('video');
 document.querySelector('[data-film]').addEventListener('click',()=> { filmDialog.showModal(); video.play().catch(()=>{}); });
 filmDialog.addEventListener('close',()=>video.pause());
+}
 const legalDialog = document.querySelector('#legal-dialog');
 const legal = {
  impressum: {title:'Impressum',paragraphs:['Lilly Rout · Pediküre & Maniküre','Kontakt: +43 660 7290640 · routliliya@gmail.com','Brandstätte 3/1 St/6 · 1010 Wien','Weitere gesetzlich erforderliche Angaben zur Anbieterin sind noch zu ergänzen.']},
